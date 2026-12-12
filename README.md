@@ -13,12 +13,13 @@ fw-archive/
   fetch-all-firmware.sh     tracked — download + verify + fingerprint into blobs/stock/
   analysis/                 tracked — artifact-grounded writeups
     stock-fw-changelog.md     per-version component changelog (every downloadable release)
-    stock-fw-5.1.7-diff.md    Pro 5.1.4 -> 5.1.7 (OTA-current Pro)
+    stock-fw-5.1.7-diff.md    Pro 5.1.4 -> 5.1.7
     stock-fw-5.1.8-diff.md    Pro 5.1.7 -> 5.1.8 (unlisted OSS)
-    stock-fw-5.1.9-diff.md    5M 5.1.7 -> 5.1.9 (current 5M)
+    stock-fw-5.1.9-diff.md    5M 5.1.7 -> 5.1.9
+    stock-fw-5.2.0-diff.md    5M & Pro 5.1.9 -> 5.2.0 (current)
     stock-emmc-dump-2.7.2-aceofbase.md  full-eMMC dump teardown (stock 2.7.2 reference unit)
   blobs/                    stock firmware tracked; SDK and legacy files gitignored
-    stock/                    the 27 stock OTA packages (2.3.x -> Pro 5.1.9 / 5M 5.1.9)
+    stock/                    the 29 stock OTA packages (2.3.x -> Pro 5.2.0 / 5M 5.2.0)
     sdk/                      Allwinner Tina SDK source (tina-linux.tar.gz)
     legacy/                   older ad-hoc firmwareExe/strings extracts (pre-archive)
 ```

@@ -7,13 +7,14 @@ every firmware package we can download: the layer ReForge actually cares about
 (kernel, Wi-Fi driver, MCU firmware, cloud SDK, partition layout).
 
 - **Manifest (URLs and checksums):** [`../firmware-manifest.tsv`](../firmware-manifest.tsv)
-  (sha256 + size + component fingerprint for all 26 archived packages).
+  (sha256 + size + component fingerprint for all 29 archived packages).
 - **Re-fetch:** `../fetch-all-firmware.sh` (downloads → `blobs/stock/`,
-  gitignored; re-verifies + re-fingerprints idempotently).
+  re-verifies + re-fingerprints idempotently).
 - Deep diffs:
-  - [`stock-fw-5.1.7-diff.md`](stock-fw-5.1.7-diff.md): Pro 5.1.4 → 5.1.7 (OTA-current Pro)
+  - [`stock-fw-5.1.7-diff.md`](stock-fw-5.1.7-diff.md): Pro 5.1.4 → 5.1.7
   - [`stock-fw-5.1.8-diff.md`](stock-fw-5.1.8-diff.md): Pro 5.1.7 → 5.1.8 (unlisted OSS)
-  - [`stock-fw-5.1.9-diff.md`](stock-fw-5.1.9-diff.md): 5M 5.1.7 → 5.1.9 (current 5M)
+  - [`stock-fw-5.1.9-diff.md`](stock-fw-5.1.9-diff.md): 5M 5.1.7 → 5.1.9
+  - [`stock-fw-5.2.0-diff.md`](stock-fw-5.2.0-diff.md): 5M & Pro 5.1.9 → 5.2.0 (current)
 
 Every FF firmware package is a **plain tar** (despite `.tgz`/`.tar.xz`/`.rar`
 names); the 2.x releases ship as a `.zip` (a few nest the tar one folder deep).
@@ -23,12 +24,12 @@ Each package contains four versioned component tarballs (`software-<v>` Qt UI
 installer. **Klipper is not in any package** (it lives on the eMMC `/data`
 rootfs), which is why stock OTAs never touch the mod.
 
-## Current as of 2026-09-11
+## Current as of 2026-12-12
 
 | model | OTA / download-page current | newest OSS object | notes |
 |---|---|---|---|
-| 5M Pro | **5.1.7** (2026-06-05) | **5.1.8** (2026-06-30, unlisted) | live `update.voxelshare.com` still offers v5.1.7; 5.1.8 is on OSS but not linked and not advertised |
-| 5M | **5.1.9** (2026-08-28) | 5.1.9 | on the official 5M download page; no 5.1.8 for 5M; no Pro 5.1.9 |
+| 5M Pro | **5.2.0** (2026-11-10) | **5.2.0** | live `update.voxelshare.com` (`app_id=35`, `platform=29`) offers v5.2.0; on the official Pro download page |
+| 5M | **5.2.0** (2026-11-10) | **5.2.0** | live `update.voxelshare.com` (`app_id=35`, `platform=28`) offers v5.2.0; on the official 5M download page |
 
 ## Component-version timeline (Adventurer 5M Pro)
 
@@ -49,6 +50,8 @@ rootfs), which is why stock OTAs never touch the mod.
 | 5.1.4 | 2026-05-15 | 5.1.4 | 2.1.6 | 2.5.0 | 2.2.3 | `80e98c82b028c2c1` |
 | 5.1.7 | 2026-06-05 | 5.1.7 | 2.1.6 | 2.5.0 | 2.2.3 | `58076910fe0a659f` |
 | 5.1.8 | 2026-06-30 | 5.1.8 | 2.1.6 | 2.5.0 | 2.2.3 | `7eaa49bfa2bd98cb` |
+| 5.1.9 | 2026-09-11 | 5.1.9 | 2.1.6 | 2.5.0 | 2.2.3 | `f024772c23032377` |
+| 5.2.0 | 2026-11-10 | 5.2.0 | 2.1.6 | 2.5.0 | 2.2.3 | `9ed6db5985800736` |
 
 ## Component-version timeline (Adventurer 5M, 5.x)
 
@@ -59,6 +62,7 @@ rootfs), which is why stock OTAs never touch the mod.
 | 5.1.4 | 2026-05-15 | 5.1.4 | 2.1.6 | 2.5.0 | 2.2.3 | `998df12f46f2c323` |
 | 5.1.7 | 2026-06-05 | 5.1.7 | 2.1.6 | 2.5.0 | 2.2.3 | `c0de8b3989ab24fb` |
 | 5.1.9 | 2026-08-28 | 5.1.9 | 2.1.6 | 2.5.0 | 2.2.3 | `55257c0def0ce14d` |
+| 5.2.0 | 2026-11-10 | 5.2.0 | 2.1.6 | 2.5.0 | 2.2.3 | `0e801fb0f257caab` |
 
 (Earlier 5M 3.x rows are in the manifest. Same kernel/control track as Pro;
 library followed 2.3.0 → 2.4.0 at 5M-3.1.9 → 2.5.0 at 5M-3.2.5.)
@@ -70,15 +74,15 @@ UI app. Everything else is `firmwareExe` (and the cloud SDK) churn.
 
 - **MCU firmware (`control`):** `2.1.8` → `2.1.9` (2.3.7) → **`2.2.3` (2.4.5,
   Jan 2024) and frozen ever since.** The two N32G455 blobs (`Mainboard-20230831.bin`,
-  `Eboard-20231012.hex`) are byte-identical from 2.4.5 through Pro 5.1.8 / 5M 5.1.9.
+  `Eboard-20231012.hex`) are byte-identical from 2.4.5 through Pro 5.2.0 / 5M 5.2.0.
 - **Kernel:** `2.1.4` → **`2.1.6` (3.1.3, Jan 2025) and frozen ever since.**
   `uImage` (Linux 5.4.61), `sunxi.dtb` and `8821cu.ko` (the RTL8821CU Wi-Fi
-  driver) are byte-identical from 3.1.3 through Pro 5.1.8 / 5M 5.1.9.
+  driver) are byte-identical from 3.1.3 through Pro 5.2.0 / 5M 5.2.0.
 - **library** (NetEase IM cloud SDK `nim.tar` + `ffstartup-arm`): `2.1.0` →
   `2.3.0` (3.1.3) → **`2.5.0` (3.2.5, Nov 2025).** Stable across all 5.x. This is
   the only non-UI component that moved inside the 3.x/5.x range.
 
-So a printer on **any** 3.1.3 – 5.1.9 build runs the **same kernel, Wi-Fi driver,
+So a printer on **any** 3.1.3 – 5.2.0 build runs the **same kernel, Wi-Fi driver,
 MCU firmware and partition layout**. The stock-version number almost entirely
 tracks the Qt UI app.
 
@@ -101,7 +105,7 @@ Trust the extracted-file hashes, not the wrapper hash.
   `update.flashforge.com` → `update.voxelshare.com`, live video → `liveplay` /
   `livepush.flashforge.com`; and a standalone **`ntpclient`** was added (SNTP to
   `pool.ntp.org`). The cloudblock host set was updated for this.
-- **5.1.7 (Jun 2026, OTA-current Pro):** `firmwareExe`-only +354-byte rebuild.
+- **5.1.7 (Jun 2026):** `firmwareExe`-only +354-byte rebuild.
   Official OTA notes: Flash Studio offline reconnect, grayed "My Account" when
   offline, power-loss resume fix, offline page lag. No new endpoints. Full
   file-level breakdown in [`stock-fw-5.1.7-diff.md`](stock-fw-5.1.7-diff.md).
@@ -109,30 +113,42 @@ Trust the extracted-file hashes, not the wrapper hash.
   command string switches to `/opt/ffmpeg-4.0.2` (binary not in the package).
   Legacy `update.sz3dp.com:10443` OTA URLs dropped from the binary. No new
   hosts. Not advertised by OTA. [`stock-fw-5.1.8-diff.md`](stock-fw-5.1.8-diff.md).
-- **5.1.9 (Aug 2026, 5M current):** `firmwareExe` +206 KB plus new
-  `software/config/server.json` (VoxelShare `appUrl` + fdmcloud `healthxUrl`,
-  both already hardcoded). **New host: `ipinfo.io`** (`https://ipinfo.io/country`).
-  MQTT connect moved to a background thread. Same ffmpeg command-string switch
-  as Pro 5.1.8. [`stock-fw-5.1.9-diff.md`](stock-fw-5.1.9-diff.md).
+- **5.1.9 (Aug–Sep 2026, 5M & Pro):** `firmwareExe` +206 KB (5M) / +115 KB (Pro)
+  plus new `software/config/server.json` (VoxelShare `appUrl` + fdmcloud
+  `healthxUrl`, both already hardcoded). **New host: `ipinfo.io`**
+  (`https://ipinfo.io/country`, plus `/timezone` on Pro). MQTT connect moved to
+  a background thread. Same ffmpeg command-string switch as Pro 5.1.8.
+  [`stock-fw-5.1.9-diff.md`](stock-fw-5.1.9-diff.md).
+- **5.2.0 (Nov 2026, 5M & Pro current):** `firmwareExe` +161 KB (Pro) / +175 KB
+  (5M) plus expanded `software/config/server.json` (`bootstrapUrl` + regional
+  domain fields + `manualEnvLock`). Adds `GlobalDomainManager` server region
+  switching (`/global/v1/domains/query`, MQTT `pull_global_domain_cmd`), USB
+  folder operations, atomic timelapse write (`/timelapse_tmp.mp4`), and HTTP
+  fallback on MQTT drop. **3 new hosts: `center.voxelshare.com`,
+  `api.flash3dcloud.com` (`:32443`), `update.flash3dcloud.com` (`:32445`).**
+  Plaintext-HTTP dev OTA `http://10.33.11.172:32112` and legacy
+  `hz.sz3dp.com:11002` removed. `ipinfo.io/timezone` now on both models.
+  [`stock-fw-5.2.0-diff.md`](stock-fw-5.2.0-diff.md).
 
 ### Official UI release notes
 
 FlashForge's per-version feature notes (touchscreen UI changes) are not mirrored
 here; they are at the FF [firmware update log](https://www.flashforge.com/a/docs/adventurer-5m-series/adventurer-5m-series-firmware-update-log)
 (2.x) and the [release-history wiki](https://wiki.flashforge.com/en/adventurer-series/manual/firmware-release-history)
-(3.x; wiki is stale past 3.1.9). The 2.x `.zip` packages also embed an
-`*_update log.txt` per release. The 5.1.7 OTA changelist is captured in the
-5.1.7 diff (queried live from `update.voxelshare.com`). They describe UI/print
-behavior; none of it changes the component layer above.
+(3.x–5.1.9; wiki does not yet list 5.2.0). The 2.x `.zip` packages also embed an
+`*_update log.txt` per release. The 5.1.7 and 5.2.0 OTA changelists are captured
+in their respective diffs (queried live from `update.voxelshare.com`). They
+describe UI/print behavior; none of it changes the component layer above.
 
 ## ReForge relevance
 
 - **cloudblock host set** covers the 5.0.x cloud surface + the 5.1.4 reshuffle
   through Pro 5.1.8. `pool.ntp.org` is a real stock endpoint we intentionally
-  leave unblocked (benign NTP). **Gap: `ipinfo.io`**, new in 5M 5.1.9
-  `firmwareExe`, is not in `S00cloudblock`.
+  leave unblocked (benign NTP). **Gaps:** `ipinfo.io` (new in 5.1.9) and
+  **`center.voxelshare.com`**, **`api.flash3dcloud.com`**,
+  **`update.flash3dcloud.com`** (new in 5.2.0) are not yet in `S00cloudblock`.
 - **Kernel work** (byte-identical stock-kernel build, module packaging) holds for
-  every 3.1.3 – 5.1.9 unit: same `uImage`/`dtb`/`8821cu.ko`.
+  every 3.1.3 – 5.2.0 unit: same `uImage`/`dtb`/`8821cu.ko`.
 - **MCU update path** targets the frozen `control-2.2.3` (Klipper 11).
 - **Install hooks / dual-boot:** `flashforge_init.sh` + partition layout are
   stable per model, so ReForge's `.tgz` install and stock dual-boot work across

@@ -81,4 +81,8 @@ mv "$TMP_MAN" "$MAN" || exit 1
 
 echo ""
 echo "manifest -> ${MAN}"
-column -t -s $'\t' "${MAN}" 2>/dev/null | head -40
+if command -v column >/dev/null 2>&1; then
+    column -t -s $'\t' "${MAN}" | head -40
+else
+    head -40 "${MAN}"
+fi
