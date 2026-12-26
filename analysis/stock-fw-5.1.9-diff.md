@@ -1,8 +1,10 @@
 # Stock firmware 5.1.9: exact diff vs 5.1.7 (Adventurer 5M)
 
-Current public Adventurer **5M** (non-Pro) release. Linked from the official
+Adventurer **5M** (non-Pro) release, current until [5.2.0](stock-fw-5.2.0-diff.md). Linked from the official
 [5M download page](https://www.flashforge.com/blogs/download-document/adventurer-5m)
-as `Firmware_5.1.9-2.2.3`. There is no matching Pro 5.1.9 object on OSS.
+as `Firmware_5.1.9-2.2.3`. When OSS was probed on 2026-09-11, there was no
+matching Pro 5.1.9 object; a Pro 5.1.9 package was archived later, see the
+[changelog](stock-fw-changelog.md).
 
 Baseline is 5M 5.1.7 (same date as Pro 5.1.7, 2026-06-05), also pulled from
 official OSS. 5M 5.1.4 and 5.1.7 were missing from this archive until this

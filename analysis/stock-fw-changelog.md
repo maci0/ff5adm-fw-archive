@@ -8,8 +8,8 @@ every firmware package we can download: the layer ReForge actually cares about
 
 - **Manifest (URLs and checksums):** [`../firmware-manifest.tsv`](../firmware-manifest.tsv)
   (sha256 + size + component fingerprint for all 29 archived packages).
-- **Re-fetch:** `../fetch-all-firmware.sh` (downloads → `blobs/stock/`,
-  re-verifies + re-fingerprints idempotently).
+- **Re-fetch:** `../fetch-all-firmware.sh` (downloads into the tracked `blobs/stock/`,
+  reuses existing files, re-verifies and re-fingerprints idempotently).
 - Deep diffs:
   - [`stock-fw-5.1.7-diff.md`](stock-fw-5.1.7-diff.md): Pro 5.1.4 → 5.1.7
   - [`stock-fw-5.1.8-diff.md`](stock-fw-5.1.8-diff.md): Pro 5.1.7 → 5.1.8 (unlisted OSS)
